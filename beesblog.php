@@ -573,13 +573,16 @@ class BeesBlog extends Module
      */
     public function hookDisplayHeader()
     {
+        $smarty = $this->context->smarty;
         $controller = $this->context->controller;
+
+        $smarty->registerClass('BeesBlog', BeesBlog::class);
         $controller->addCSS($this->_path.'views/css/beesblogstyle.css', 'all');
 
         if ($controller instanceof BeesBlogPostModuleFrontController) {
             $post = $controller->getBeesBlogPost();
             if ($post) {
-                Context::getContext()->smarty->assign([
+                $smarty->assign([
                     'bb_og_link' => $post->link,
                     'bb_og_title' => $post->meta_title . ' - ' . Configuration::get('PS_SHOP_NAME'),
                     'bb_og_description' => $post->meta_description,
