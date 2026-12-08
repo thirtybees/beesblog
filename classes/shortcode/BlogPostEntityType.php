@@ -222,6 +222,6 @@ class BlogPostEntityType extends EntityTypeBase
      */
     public function l($input)
     {
-        return Translate::getModuleTranslation('faqsnippets', $input, 'faqsnippets');
+        return Translate::getModuleTranslation('beesblog', $input, 'beesblog');
     }
 }
